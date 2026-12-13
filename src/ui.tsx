@@ -86,7 +86,7 @@ export function SubHeader({ onBack, onBook, onHome }: { onBack: () => void; onBo
         </button>
         <Logo onClick={onHome} compact />
         <div className="flex gap-2 justify-self-end">
-          <a href={WA} target="_blank" rel="noreferrer" className={`${btnStone} !px-4 !py-2`} aria-label="WhatsApp"><Icon name="wa" /><span className="hidden sm:inline">WhatsApp</span></a>
+          <a href={WA} target="_blank" rel="noreferrer" className={`${btnDark} !px-4 !py-2`} aria-label="WhatsApp"><Icon name="wa" /><span className="hidden sm:inline">WhatsApp</span></a>
           {onBook && <button onClick={onBook} className={`${btnGold} !px-4 !py-2 hidden sm:inline-flex`}>Agendar sesión</button>}
         </div>
       </div>
@@ -122,7 +122,7 @@ export function MobileMenu({ onSection, onBook }: MenuProps) {
           <button className={item} onClick={pick(() => onSection("servicios"))}>Planes y servicios</button>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <button className={`${btnGold} w-full`} onClick={pick(onBook)}><Icon name="cal" />Agendar sesión</button>
-            <a className={`${btnStone} w-full`} href={WA} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}><Icon name="wa" />Cotizar por WhatsApp</a>
+            <a className={`${btnDark} w-full`} href={WA} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}><Icon name="wa" />Cotizar por WhatsApp</a>
           </div>
         </nav>
       )}

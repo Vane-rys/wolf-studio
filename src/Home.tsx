@@ -2,7 +2,7 @@ import { useState } from "react";
 import { plans, testimonials, SHOW_TESTIMONIALS, WA, EMAIL, brands, backstageMain, backstageCards, type Marca, type Video } from "./data";
 import { VideoTile, VideoViewer } from "./Video";
 import { usePortfolio, GridSkeleton, ErrorBox, SessionCard } from "./portfolio";
-import { Icon, Logo, MobileMenu, Footer, btnGold, btnStone, btnDark } from "./ui";
+import { Icon, Logo, MobileMenu, Footer, btnGold, btnDark } from "./ui";
 
 type Props = { onOpen: (id: string) => void; onBook: (plan?: string) => void; onMore: (line: "evento" | "estudio") => void; onSection: (s: string) => void };
 
@@ -25,7 +25,7 @@ export default function Home({ onOpen, onBook, onMore, onSection }: Props) {
           </nav>
           <div className="flex items-center gap-2">
             <div className="hidden gap-2 md:flex">
-            <a href={WA} target="_blank" rel="noreferrer" className={`${btnStone} !py-2`}><Icon name="wa" />WhatsApp</a>
+            <a href={WA} target="_blank" rel="noreferrer" className={`${btnDark} !py-2`}><Icon name="wa" />WhatsApp</a>
             <button onClick={() => onBook()} className={`${btnGold} !py-2`}>Agendar sesión</button>
             </div>
             <MobileMenu onSection={go} onBook={() => onBook()} />
@@ -142,7 +142,7 @@ export default function Home({ onOpen, onBook, onMore, onSection }: Props) {
                   {p.items.map((it) => <li key={it} className="flex gap-2"><span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-fog" />{it}</li>)}
                 </ul>
                 {p.kind === "cotizar"
-                  ? <a href={WA} target="_blank" rel="noreferrer" className={`${btnStone} mt-6 w-full`}><Icon name="wa" />{p.cta}</a>
+                  ? <a href={WA} target="_blank" rel="noreferrer" className={`${btnDark} mt-6 w-full`}><Icon name="wa" />{p.cta}</a>
                   : <button onClick={() => onBook(p.slug)} className={`${btnGold} mt-6 w-full`}>{p.cta}</button>}
               </article>
             ))}
@@ -155,7 +155,7 @@ export default function Home({ onOpen, onBook, onMore, onSection }: Props) {
               <h3 className="mt-2 text-2xl">Cobertura de eventos · Wolf PH</h3>
               <p className="mt-2 text-sm text-fog">Los eventos se cotizan por WhatsApp según la duración y el tipo de evento. Cuéntame qué tienes en mente y te respondo con una propuesta.</p>
             </div>
-            <a href={WA} target="_blank" rel="noreferrer" className={btnStone}><Icon name="wa" />Cotizar evento</a>
+            <a href={WA} target="_blank" rel="noreferrer" className={btnDark}><Icon name="wa" />Cotizar evento</a>
           </div>
           {SHOW_TESTIMONIALS && (
             <div className="mt-6 grid gap-4 md:grid-cols-3">
@@ -189,7 +189,7 @@ export default function Home({ onOpen, onBook, onMore, onSection }: Props) {
       <Footer />
 
       <div className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 gap-3 border-t border-line bg-ink/95 px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
-        <a href={WA} target="_blank" rel="noreferrer" className={btnStone}><Icon name="wa" />Cotizar</a>
+        <a href={WA} target="_blank" rel="noreferrer" className={btnDark}><Icon name="wa" />Cotizar</a>
         <button onClick={() => onBook()} className={btnGold}><Icon name="cal" />Agendar</button>
       </div>
     </div>

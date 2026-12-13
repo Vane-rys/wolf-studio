@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { WA, EMAIL, AGENDA_API, blocks, blockLabel, parseISO, fetchAvailability, sendBooking, waLink, planOptions, type Day } from "./data";
-import { Icon, Footer, SubHeader, btnGold, btnStone } from "./ui";
+import { Icon, Footer, SubHeader, btnGold, btnDark } from "./ui";
 
 export type Request = { type: string; date: string; slot: string; name: string; email: string; mode: "online" | "whatsapp" };
 type Props = { plan?: string; onBack: () => void; onHome: () => void; onDone: (r: Request) => void };
@@ -251,7 +251,7 @@ export default function Booking({ plan, onBack, onHome, onDone }: Props) {
             <div className="hidden lg:block"><BankCard /></div>
             <div className="hidden rounded-2xl border border-line bg-ink/50 p-5 lg:block">
               <p className="text-sm text-stone">¿Dudas sobre disponibilidad o sesiones especiales? Escríbeme.</p>
-              <div className="mt-3"><a href={WA} target="_blank" rel="noreferrer" className={`${btnStone} !px-4 !py-2 text-xs`}><Icon name="wa" />Hablar por WhatsApp</a></div>
+              <div className="mt-3"><a href={WA} target="_blank" rel="noreferrer" className={`${btnDark} !px-4 !py-2 text-xs`}><Icon name="wa" />Hablar por WhatsApp</a></div>
             </div>
           </aside>
 
@@ -297,14 +297,14 @@ export default function Booking({ plan, onBack, onHome, onDone }: Props) {
                     <p className="flex items-start gap-2"><span className="mt-0.5 text-error"><Icon name="info" size={16} /></span>No pude cargar los horarios. Revisa tu conexión e inténtalo de nuevo.</p>
                     <div className="mt-3 flex flex-wrap gap-2">
                       <button type="button" onClick={load} className={`${btnGold} !px-5`}>Reintentar</button>
-                      <a href={WA} target="_blank" rel="noreferrer" className={`${btnStone} !px-5`}><Icon name="wa" />Escríbeme por WhatsApp</a>
+                      <a href={WA} target="_blank" rel="noreferrer" className={`${btnDark} !px-5`}><Icon name="wa" />Escríbeme por WhatsApp</a>
                     </div>
                   </div>
                 )}
                 {noneFree && (
                   <div className="rounded-xl border border-line bg-card p-4 text-sm text-stone">
                     <p>Por ahora no tengo horas disponibles en las próximas semanas.</p>
-                    <a href={WA} target="_blank" rel="noreferrer" className={`${btnStone} mt-3 !px-5`}><Icon name="wa" />Consultar por WhatsApp</a>
+                    <a href={WA} target="_blank" rel="noreferrer" className={`${btnDark} mt-3 !px-5`}><Icon name="wa" />Consultar por WhatsApp</a>
                   </div>
                 )}
                 {status === "ready" && !noneFree && (
@@ -420,7 +420,7 @@ export default function Booking({ plan, onBack, onHome, onDone }: Props) {
               {sendError && (
                 <div role="alert" className="mb-4 rounded-xl border border-error/40 bg-error/10 p-4 text-sm text-error-soft">
                   <p className="flex items-start gap-2"><span className="mt-0.5 text-error"><Icon name="info" size={16} /></span>{sendError}</p>
-                  <a href={WA} target="_blank" rel="noreferrer" className={`${btnStone} mt-3 !px-5`}><Icon name="wa" />Escríbeme por WhatsApp</a>
+                  <a href={WA} target="_blank" rel="noreferrer" className={`${btnDark} mt-3 !px-5`}><Icon name="wa" />Escríbeme por WhatsApp</a>
                 </div>
               )}
               <button type="submit" disabled={sending} aria-busy={sending} className={`${btnGold} w-full !py-4 disabled:cursor-not-allowed disabled:opacity-60`}>
@@ -433,7 +433,7 @@ export default function Booking({ plan, onBack, onHome, onDone }: Props) {
 
           <div className="rounded-2xl border border-line bg-ink/50 p-5 lg:hidden">
             <p className="text-sm text-stone">¿Dudas sobre disponibilidad o sesiones especiales? Escríbeme.</p>
-            <div className="mt-3"><a href={WA} target="_blank" rel="noreferrer" className={`${btnStone} !px-4 !py-2 text-xs`}><Icon name="wa" />Hablar por WhatsApp</a></div>
+            <div className="mt-3"><a href={WA} target="_blank" rel="noreferrer" className={`${btnDark} !px-4 !py-2 text-xs`}><Icon name="wa" />Hablar por WhatsApp</a></div>
           </div>
         </div>
       </main>
