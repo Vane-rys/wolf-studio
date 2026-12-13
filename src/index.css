@@ -44,3 +44,6 @@
     }
   }
 }
+
+/* Fotos y videos: sin arrastre ni selección, y sin menú largo al mantener presionado en iPhone. */
+img, video { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }

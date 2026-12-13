@@ -53,7 +53,7 @@ export function VideoViewer({ v, onClose }: { v: Video; onClose: () => void }) {
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 px-4 pb-6">
         <div onClick={(e) => e.stopPropagation()} className="relative aspect-[9/16] max-h-full max-w-full overflow-hidden rounded-2xl bg-black" style={{ height: "min(100%, 80vh)" }}>
           {!insta && !broken ? (
-            <video src={v.url} poster={v.poster} controls autoPlay playsInline onError={() => setBroken(true)} className="size-full object-contain" />
+            <video src={v.url} poster={v.poster} controls controlsList="nodownload noremoteplayback" disablePictureInPicture autoPlay playsInline onError={() => setBroken(true)} className="size-full object-contain" />
           ) : (
             <>
               <img src={v.poster} alt="" className="size-full object-cover opacity-60" />
