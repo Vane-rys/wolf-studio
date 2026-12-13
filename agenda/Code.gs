@@ -407,7 +407,7 @@ function runAction(action, ref, token) {
 
 function page_(title, body) {
   const html = '<div style="font-family:Helvetica,Arial,sans-serif;max-width:420px;margin:40px auto;padding:0 20px;color:#222;line-height:1.5">' +
-    '<p style="font-size:12px;letter-spacing:.08em;color:#B84A00;margin:0">' + CONFIG.STUDIO_NAME.toUpperCase() + '</p>' +
+    '<p style="font-size:12px;letter-spacing:.08em;color:#9a7b3c;margin:0">' + CONFIG.STUDIO_NAME.toUpperCase() + '</p>' +
     '<h1 style="font-size:24px;margin:6px 0 16px">' + esc_(title) + '</h1>' + body + '</div>';
   return HtmlService.createHtmlOutput(html).setTitle(title).addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
@@ -418,13 +418,13 @@ function page_(title, body) {
 
 function mailClientReceived_(d, r) {
   sendMail_(d.email.trim(), 'Recibimos tu solicitud · ' + longDateTime_(r.start),
-    clientEmailHtml_({
-      label: 'SOLICITUD DE RESERVA',
-      name: firstName_(d.name),
-      intro: 'Tu hora <b>quedó reservada</b> mientras validamos tu abono del 50%. Esto puede tardar hasta 24 horas y te escribiremos apenas esté confirmada. Estos son los detalles de tu sesión:',
-      start: r.start, end: r.end, type: d.type, phone: d.wa,
-      extra: 'El saldo se paga el día de la sesión. También te enviamos una invitación de Google Calendar para que tengas la hora en tu calendario.',
-    }));
+    emailHtml_('Recibimos tu solicitud',
+      '<p>Hola ' + esc_(firstName_(d.name)) + ', gracias por agendar con ' + CONFIG.STUDIO_NAME + '.</p>' +
+      '<p>Tu hora <b>quedó reservada</b> mientras validamos tu abono del 50%. Esto puede tardar hasta 24 horas. Te escribiremos apenas esté confirmada.</p>' +
+      summary_([['Sesión', d.type], ['Fecha', longDate_(d.date)], ['Horario', d.slot + ' a ' + hhmm_(r.end)], ['Lugar', CONFIG.STUDIO_ADDRESS], ['Pago', 'Abono del 50% recibido para validar. El saldo se paga el día de la sesión.']]) +
+      '<p>También te enviamos una invitación de Google Calendar para que tengas la hora en tu calendario.</p>' +
+      '<p>Si necesitas reprogramar o tienes dudas, escríbenos por WhatsApp.</p>',
+      [['Escribir por WhatsApp', CONFIG.WHATSAPP_URL]]));
 }
 
 function mailPhotographerNew_(d, r, receiptUrl, eventId) {
@@ -448,13 +448,11 @@ function mailPhotographerReminder_(ev, hours) {
 
 function mailClientConfirmed_(ev) {
   sendMail_(ev.getTag('email'), 'Tu hora está confirmada · ' + longDateTime_(ev.getStartTime()),
-    clientEmailHtml_({
-      label: 'CONFIRMACIÓN DE RESERVA',
-      name: firstName_(ev.getTag('name')),
-      intro: 'Tu reserva ha sido confirmada con éxito. A continuación te dejamos todos los detalles de tu sesión fotográfica:',
-      start: ev.getStartTime(), end: ev.getEndTime(), type: ev.getTag('type'), phone: ev.getTag('wa'),
-      extra: 'El saldo se paga el día de la sesión. Para reprogramar, escríbenos por WhatsApp con al menos 48 horas de anticipación.',
-    }));
+    emailHtml_('Tu hora está confirmada',
+      '<p>Hola ' + esc_(firstName_(ev.getTag('name'))) + ', validamos tu abono y tu sesión quedó confirmada. ¡Nos vemos pronto!</p>' +
+      summary_([['Sesión', ev.getTag('type')], ['Fecha', longDateTime_(ev.getStartTime())], ['Lugar', CONFIG.STUDIO_ADDRESS], ['Saldo', 'Se paga el día de la sesión.']]) +
+      '<p>Para reprogramar, escríbenos por WhatsApp con al menos 48 horas de anticipación.</p>',
+      [['Escribir por WhatsApp', CONFIG.WHATSAPP_URL]]));
 }
 
 function mailClientReleased_(info) {
@@ -465,45 +463,11 @@ function mailClientReleased_(info) {
       [['Escribir por WhatsApp', CONFIG.WHATSAPP_URL]]));
 }
 
-/** Correo al cliente: encabezado oscuro, tarjeta de detalles y aviso importante. */
-function clientEmailHtml_(o) {
-  const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CONFIG.STUDIO_ADDRESS);
-  const detail = (icon, k, v) => '<p style="margin:0 0 12px;font-size:15px">' + icon + ' <b>' + k + ':</b> ' + v + '</p>';
-  const items = [
-    'Se esperará un <b>máximo de 15 minutos</b>. En caso de no llegar dentro de ese tiempo, la sesión será cancelada sin devolución de abono.',
-    'Recuerda que puedes asistir solo con <b>1 acompañante</b>.',
-  ].map((t) => '<li style="margin:0 0 8px">' + t + '</li>').join('');
-  return '<div style="background:#f3f4f6;padding:32px 12px;font-family:Helvetica,Arial,sans-serif">' +
-    '<div style="max-width:560px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden">' +
-    '<div style="background:#111827;padding:36px 24px;text-align:center">' +
-      '<div style="color:#fff;font-size:28px;font-weight:700;letter-spacing:.14em">' + CONFIG.STUDIO_NAME.toUpperCase() + '</div>' +
-      '<div style="color:#d1d5db;font-size:13px;letter-spacing:.12em;margin-top:6px">' + o.label + '</div></div>' +
-    '<div style="padding:28px 28px 8px;color:#222;line-height:1.6;font-size:15px">' +
-      '<h2 style="margin:0 0 12px;font-size:22px">¡Hola, ' + esc_(o.name) + '! 👋</h2>' +
-      '<p style="margin:0 0 20px;color:#444">' + o.intro + '</p>' +
-      '<div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:20px 22px;margin-bottom:20px">' +
-        detail('📅', 'Fecha', esc_(fullDate_(o.start))) +
-        detail('🕒', 'Hora', esc_(hhmm_(o.start)) + ' hrs') +
-        detail('🎭', 'Tipo de sesión', esc_(o.type)) +
-        detail('📍', 'Dirección', '<a href="' + mapsUrl + '" style="color:#1d4ed8;text-decoration:none">' + esc_(CONFIG.STUDIO_ADDRESS) + '</a>') +
-        '<p style="margin:0;font-size:15px">📞 <b>Tu teléfono:</b> ' + esc_(o.phone) + '</p></div>' +
-      '<div style="background:#fdf0c8;border-left:4px solid #e59f1b;border-radius:4px;padding:16px 20px;margin-bottom:20px;color:#7a3b0c;font-size:14px">' +
-        '<p style="margin:0 0 10px;font-weight:700">⚠️ Información importante:</p><ul style="margin:0;padding-left:20px">' + items + '</ul></div>' +
-      (o.extra ? '<p style="color:#555;margin:0 0 16px">' + o.extra + '</p>' : '') +
-      '<p style="color:#666;margin:0 0 24px;font-size:14px">Por favor guarda este correo como tu comprobante de reserva. Si tienes alguna duda previa, puedes escribirnos por <a href="' + esc_(CONFIG.WHATSAPP_URL) + '" style="color:#1d4ed8">WhatsApp</a> o responder a este mensaje.</p></div>' +
-    '<div style="background:#f9fafb;border-top:1px solid #eee;padding:20px;text-align:center;font-size:13px;color:#6b7280">¡Nos vemos pronto en el estudio!<br><b style="color:#222">Equipo ' + CONFIG.STUDIO_NAME + ' 📸</b></div>' +
-    '</div></div>';
-}
-
-function fullDate_(d) {
-  return DAY_NAMES[Number(Utilities.formatDate(d, TZ, 'u')) % 7] + ', ' + Number(Utilities.formatDate(d, TZ, 'd')) + ' de ' + MONTH_NAMES[Number(Utilities.formatDate(d, TZ, 'M')) - 1] + ' de ' + Utilities.formatDate(d, TZ, 'yyyy');
-}
-
 function emailHtml_(title, body, buttons) {
   const btns = (buttons || []).map(([label, url, color]) =>
-    '<a href="' + esc_(url) + '" style="display:inline-block;margin:6px 8px 6px 0;padding:12px 20px;border-radius:999px;background:' + (color || '#FF6A00') + ';color:' + (color ? '#fff' : '#17140a') + ';text-decoration:none;font-weight:600;font-size:14px">' + esc_(label) + '</a>').join('');
+    '<a href="' + esc_(url) + '" style="display:inline-block;margin:6px 8px 6px 0;padding:12px 20px;border-radius:999px;background:' + (color || '#C9A96E') + ';color:' + (color ? '#fff' : '#17140a') + ';text-decoration:none;font-weight:600;font-size:14px">' + esc_(label) + '</a>').join('');
   return '<div style="font-family:Helvetica,Arial,sans-serif;max-width:560px;margin:0 auto;color:#222;line-height:1.55">' +
-    '<p style="font-size:12px;letter-spacing:.08em;color:#B84A00;margin:0">' + CONFIG.STUDIO_NAME.toUpperCase() + '</p>' +
+    '<p style="font-size:12px;letter-spacing:.08em;color:#9a7b3c;margin:0">' + CONFIG.STUDIO_NAME.toUpperCase() + '</p>' +
     '<h2 style="margin:6px 0 16px;font-size:22px">' + esc_(title) + '</h2>' + body +
     (btns ? '<div style="margin-top:20px">' + btns + '</div>' : '') + '</div>';
 }
@@ -518,7 +482,7 @@ function row_(a, b, c) {
 }
 
 function link_(label, url) {
-  return '<a href="' + esc_(url) + '" style="color:#B84A00;font-weight:600">' + esc_(label) + '</a>';
+  return '<a href="' + esc_(url) + '" style="color:#9a7b3c;font-weight:600">' + esc_(label) + '</a>';
 }
 
 function sendMail_(to, subject, htmlBody) {
