@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { plans, testimonials, WA, EMAIL, brands, backstageMain, backstageCards, type Marca, type Video } from "./data";
+import { plans, testimonials, SHOW_TESTIMONIALS, WA, EMAIL, brands, backstageMain, backstageCards, type Marca, type Video } from "./data";
 import { VideoTile, VideoViewer } from "./Video";
 import { usePortfolio, GridSkeleton, ErrorBox, SessionCard } from "./portfolio";
 import { Icon, Logo, MobileMenu, Footer, btnGold, btnStone, btnDark } from "./ui";
@@ -157,14 +157,16 @@ export default function Home({ onOpen, onBook, onMore, onSection }: Props) {
             </div>
             <a href={WA} target="_blank" rel="noreferrer" className={btnStone}><Icon name="wa" />Cotizar evento</a>
           </div>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
-            {testimonials.map((t) => (
-              <figure key={t.who} className="rounded-2xl border border-line bg-card p-5">
-                <figcaption className="text-xs font-medium uppercase tracking-[0.12em] text-fog">{t.who}</figcaption>
-                <blockquote className="mt-3 text-sm italic text-stone">“{t.text}”</blockquote>
-              </figure>
-            ))}
-          </div>
+          {SHOW_TESTIMONIALS && (
+            <div className="mt-6 grid gap-4 md:grid-cols-3">
+              {testimonials.map((t) => (
+                <figure key={t.who} className="rounded-2xl border border-line bg-card p-5">
+                  <figcaption className="text-xs font-medium uppercase tracking-[0.12em] text-fog">{t.who}</figcaption>
+                  <blockquote className="mt-3 text-sm italic text-stone">“{t.text}”</blockquote>
+                </figure>
+              ))}
+            </div>
+          )}
         </section>
 
         <section className="mx-auto max-w-6xl px-5 py-20">

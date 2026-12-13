@@ -104,6 +104,9 @@ export const plans = [
     items: ["Hasta 5 personas", "Más de 100 tomas", "12 fotos digitales editadas", "Dirección de poses", "Galería privada para selección", "Persona adicional: $12.000 CLP"] },
 ];
 
+// Cambia a true cuando haya comentarios reales de clientes (y reemplaza los textos de abajo).
+export const SHOW_TESTIMONIALS = false;
+
 export const testimonials = [
   { who: "Noemí Díaz · Book", text: "La sesión fue muy profesional y al mismo tiempo relajada. Me guiaron en cada pose y la ambientación del estudio permitió que las fotos tuvieran el resultado que esperaba. Quedé muy contenta con el resultado y lo recomiendo totalmente." },
   { who: "Valentina y Tomás · Embarazo", text: "La experiencia en Wolf Studio fue increíble. Nos sentimos súper cómodos durante toda la sesión y los detalles del estudio hicieron que cada momento fuera especial. Las fotos quedaron hermosas y capturaron exactamente lo que queríamos recordar." },
