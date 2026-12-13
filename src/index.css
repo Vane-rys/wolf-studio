@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Raleway:wght@300;400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Raleway', system-ui, sans-serif;
+  --color-ink: #282828;
+  --color-card: #323232;
+  --color-deep: #1E1E1E;
+  --color-line: #828282;
+  --color-field: #828282;
+  --color-gold: #C9A96E;
+  --color-stone: #D6D6D6;
+  --color-fog: #BDBDBD;
+  --color-error: #E07A6A;
+  --color-error-soft: #F0A093;
+  --color-success: #7FB08A;
+}
+
+/* Alto del header fijo: lo usan los headers y el scroll-margin-top de los anclajes. */
+:root { --header-h: 4.5rem; }
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-ink);
+    color: #F0F0F0;
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; }
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab'], [role='radio']):focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
