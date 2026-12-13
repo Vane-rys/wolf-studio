@@ -148,6 +148,7 @@ export default function Home({ onOpen, onBook, onMore, onSection }: Props) {
             ))}
           </div>
           <p className="mt-5 text-sm text-fog"><span className="font-medium text-stone">Extras:</span> foto adicional $3.000 CLP c/u · foto impresa A4 $5.000 CLP c/u</p>
+          <p className="mt-2 text-sm text-fog">Los valores "desde" corresponden a lo que incluye cada plan. Si quieres algo más, lo cotizamos aparte por WhatsApp.</p>
           <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-line bg-card p-6 md:flex-row md:items-center md:justify-between">
             <div className="max-w-xl">
               <p className="text-xs font-medium uppercase tracking-[0.12em] text-fog">Evento</p>

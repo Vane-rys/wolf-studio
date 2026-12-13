@@ -94,14 +94,14 @@ export function fetchPortfolio(): Promise<SesionFila[]> {
 }
 
 export const plans = [
-  { slug: "plan-book", tag: "Sesión en estudio", kind: "agendar", name: "Plan Book", price: "[Precio por confirmar]", meta: "60 a 90 min", cta: "Agendar Plan Book",
+  { slug: "plan-book", tag: "Sesión en estudio", kind: "agendar", name: "Plan Book", price: "Desde $50.000 CLP", meta: "60 a 90 min", cta: "Agendar Plan Book",
     items: ["Más de 40 tomas", "8 fotos digitales editadas", "Sesión privada", "Asesoría de poses", "1 a 2 cambios de vestuario", "Edición cuidada (color, luz, encuadre)", "Galería privada para selección"] },
-  { slug: "experiencia-personalizada", tag: "Evento", kind: "cotizar", name: "Experiencia Personalizada", price: "A cotizar", meta: "temática o evento", cta: "Cotizar por WhatsApp",
+  { slug: "experiencia-personalizada", tag: "Evento", kind: "cotizar", name: "Experiencia Personalizada", price: "Desde $90.000 CLP", meta: "temática o evento", cta: "Cotizar por WhatsApp",
     items: ["Sesión temática o evento especial", "Ambientación, accesorios y escenografía", "Experiencia personalizada", "8 fotos editadas", "Galería privada para selección"] },
-  { slug: "plan-grupal", tag: "Sesión en estudio", kind: "agendar", name: "Plan Grupal", price: "[Precio por confirmar]", meta: "60 a 75 min", cta: "Agendar Plan Grupal",
-    items: ["Hasta 3 personas", "Más de 80 tomas", "10 fotos digitales editadas e individuales", "Galería privada para selección", "Persona adicional: [precio por confirmar]"] },
-  { slug: "grupal-extendido", tag: "Sesión en estudio", kind: "agendar", name: "Grupal Extendido", price: "[Precio por confirmar]", meta: "90 min", cta: "Agendar Grupal Extendido",
-    items: ["Hasta 5 personas", "Más de 100 tomas", "12 fotos digitales editadas", "Dirección de poses", "Galería privada para selección", "Persona adicional: [precio por confirmar]"] },
+  { slug: "plan-grupal", tag: "Sesión en estudio", kind: "agendar", name: "Plan Grupal", price: "Desde $75.000 CLP", meta: "60 a 75 min", cta: "Agendar Plan Grupal",
+    items: ["Hasta 3 personas", "Más de 80 tomas", "10 fotos digitales editadas e individuales", "Galería privada para selección", "Persona adicional: $12.000 CLP"] },
+  { slug: "grupal-extendido", tag: "Sesión en estudio", kind: "agendar", name: "Grupal Extendido", price: "Desde $110.000 CLP", meta: "90 min", cta: "Agendar Grupal Extendido",
+    items: ["Hasta 5 personas", "Más de 100 tomas", "12 fotos digitales editadas", "Dirección de poses", "Galería privada para selección", "Persona adicional: $12.000 CLP"] },
 ];
 
 export const testimonials = [

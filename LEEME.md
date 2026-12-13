@@ -33,7 +33,7 @@ Todo el contenido editable está en `src/data.ts`:
 - Datos de contacto: arriba del archivo.
 - Sesiones del portafolio: lista `filas`. Cada sesión tiene `id`, `marca` (Wolf PH o Wolf Studio),
   título, categoría, lugar, descripción, entrega, portada y fotos.
-- Planes y precios: lista `plans`. Busca `[Precio por confirmar]`.
+- Planes y precios: lista `plans`. Precios "Desde" por plan; extras en `Home.tsx` (busca "Extras:").
 - Testimonios y videos de backstage.
 
 ### Fotos reales
