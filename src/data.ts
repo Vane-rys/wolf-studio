@@ -43,7 +43,7 @@ const filas: SesionFila[] = [
   // ---------------- WOLF PH · EVENTOS ----------------
   { id: "festival-juventud", marca: "Wolf PH", titulo: "Festival de la Juventud El Tabo", categoria: "Festivales", lugar: "El Tabo",
     descripcion: "Cobertura de un festival al aire libre: escenario, artistas, cosplayers y público durante todo el día.",
-    entrega: "19 fotos editadas", ...galeria("festival", "Festival de la Juventud en El Tabo", 4), publicada: "sí", autorizada: "sí", orden: 1 },
+    entrega: "18 fotos editadas", ...galeria("festival", "Festival de la Juventud en El Tabo", 4), publicada: "sí", autorizada: "sí", orden: 1 },
   { id: "gala-danza", marca: "Wolf PH", titulo: "Gala de Danza Dance Studio Melipilla", categoria: "Danza y escenario", lugar: "Melipilla",
     descripcion: "Gala de Dance Studio Melipilla con presentaciones de distintos estilos: luces de color, humo y movimiento capturados desde el escenario.",
     entrega: "36 fotos editadas", ...galeria("gala-de-danza", "Bailarines en una gala de danza", 9), publicada: "sí", autorizada: "sí", orden: 2 },

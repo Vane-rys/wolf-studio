@@ -45,7 +45,7 @@ export default function Home({ onOpen, onBook, onMore, onSection }: Props) {
               </div>
             </div>
             <div className="order-first aspect-[4/5] md:order-none">
-              <img src="/img/hero.jpg" alt="Retrato de estudio de Wolf Studio" className="size-full object-cover object-[center_25%] md:object-center" />
+              <img src="/img/portada.webp" alt="Fotógrafo de Wolf Studio de perfil, con el logo del lobo en el polerón, frente al mar" fetchPriority="high" className="size-full object-cover object-[center_20%]" />
             </div>
           </div>
         </section>
