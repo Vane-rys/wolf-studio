@@ -390,9 +390,9 @@ export default function Booking({ plan, onBack, onHome, onDone }: Props) {
 
             <Section title="6. Contrato">
               <div className="space-y-4 rounded-2xl border border-line bg-card p-5">
-                <div className="flex items-start justify-between gap-3">
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
                   <h3 className="min-w-0 text-base">Contrato / Consentimiento de sesión fotográfica</h3>
-                  <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex min-h-11 shrink-0 items-center gap-1 text-right text-xs font-medium uppercase tracking-[0.12em] text-stone cursor-pointer">
+                  <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex min-h-11 shrink-0 items-center gap-1 self-start text-left text-xs font-medium uppercase tracking-[0.12em] text-stone cursor-pointer sm:self-auto sm:text-right">
                     Leer términos completos <span className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`}><Icon name="chevron" size={12} /></span>
                   </button>
                 </div>
