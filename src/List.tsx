@@ -29,7 +29,7 @@ export default function List({ line, onOpen, onBack, onBook, onHome, onPortfolio
         {status === "loading" && <GridSkeleton n={6} />}
         {status === "error" && <ErrorBox onRetry={reload} />}
         {status === "ready" && mine.length === 0 && (
-          <div className="mt-8 rounded-2xl border border-line bg-card p-6 text-sm text-fog">
+          <div className="mt-8 rounded-2xl bg-card p-6 text-sm text-fog">
             <p>Por ahora no hay sesiones publicadas de {marca}.</p>
             <button onClick={onPortfolio} className={`${btnDark} mt-4`}>Ver portafolio</button>
           </div>

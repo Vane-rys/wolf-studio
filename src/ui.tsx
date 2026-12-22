@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { WA, EMAIL, ADDRESS, TIKTOK } from "./data";
 
 const paths: Record<string, ReactNode> = {
@@ -32,7 +32,7 @@ export function Icon({ name, size = 16 }: { name: keyof typeof paths | string; s
 const base = "inline-flex min-h-11 items-center justify-center gap-2 rounded-full text-sm font-semibold whitespace-nowrap transition hover:brightness-110 active:scale-[0.98] cursor-pointer";
 export const btnGold = `${base} bg-gold text-[#1E1E1E] px-5 py-3`;
 export const btnStone = `${base} bg-stone text-[#1E1E1E] px-5 py-3`;
-export const btnDark = `${base} bg-deep border border-line text-[#F0F0F0] px-5 py-3`;
+export const btnDark = `${base} bg-deep text-[#F0F0F0] px-5 py-3`;
 
 // Logo de Wolf Studio (cabeza de lobo con lente de cámara), en blanco sobre el fondo gris.
 // Archivo: public/logo-wolf-studio.png (blanco sobre transparente). Si falta, se ve el placeholder.
@@ -41,6 +41,23 @@ export function LogoMark({ size = "size-14" }: { size?: string }) {
   if (!failed) return <img src="/logo-wolf-studio.png" alt="" aria-hidden="true" onError={() => setFailed(true)} className={`${size} shrink-0 object-contain`} />;
   return (
     <span aria-hidden="true" className={`${size} grid shrink-0 place-items-center border border-dashed border-fog p-1 text-center text-xs leading-tight text-fog`}>[Logo Wolf Studio]</span>
+  );
+}
+
+// Aparece suavemente al entrar en pantalla (respeta prefers-reduced-motion).
+export function Reveal({ children, className = "", delay = 0, zoom = false }: { children: ReactNode; className?: string; delay?: number; zoom?: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [on, setOn] = useState(() => typeof IntersectionObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  useEffect(() => {
+    const el = ref.current;
+    if (on || !el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); io.disconnect(); } }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [on]);
+  return (
+    <div ref={ref} style={{ transitionDelay: on ? `${delay}ms` : "0ms" }}
+      className={`transition duration-700 ease-out ${on ? "translate-y-0 scale-100 opacity-100" : `translate-y-8 opacity-0 ${zoom ? "scale-95" : ""}`} ${className}`}>{children}</div>
   );
 }
 
@@ -57,7 +74,7 @@ export function Logo({ onClick, compact }: { onClick?: () => void; compact?: boo
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-deep pb-28 md:pb-0">
+    <footer className="border-t border-white/10 bg-deep pb-28 md:pb-0">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-4">
           <LogoMark size="size-16" />
@@ -79,14 +96,14 @@ export function Footer() {
 
 export function SubHeader({ onBack, onBook, onHome }: { onBack: () => void; onBook?: () => void; onHome: () => void }) {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-ink/90 backdrop-blur">
+    <header className="sticky top-0 z-40 bg-ink/80 backdrop-blur">
       <div className="mx-auto grid h-[var(--header-h)] max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 sm:px-5">
         <button onClick={onBack} className="flex min-h-11 items-center gap-2 justify-self-start text-sm text-stone cursor-pointer hover:text-white">
           <Icon name="arrow" /><span className="hidden sm:inline">Volver al portafolio</span><span className="sm:hidden">Volver</span>
         </button>
         <Logo onClick={onHome} compact />
         <div className="flex gap-2 justify-self-end">
-          <a href={WA} target="_blank" rel="noreferrer" className={`${btnDark} !px-4 !py-2`} aria-label="WhatsApp"><Icon name="wa" /><span className="hidden sm:inline">WhatsApp</span></a>
+          <a href={WA} target="_blank" rel="noreferrer" className={`${btnStone} !px-4 !py-2`} aria-label="WhatsApp"><Icon name="wa" /><span className="hidden sm:inline">WhatsApp</span></a>
           {onBook && <button onClick={onBook} className={`${btnGold} !px-4 !py-2 hidden sm:inline-flex`}>Agendar sesión</button>}
         </div>
       </div>
@@ -111,18 +128,18 @@ export function MobileMenu({ onSection, onBook }: MenuProps) {
     <div className="lg:hidden">
       <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="menu-movil"
         aria-label={open ? "Cerrar menú" : "Abrir menú"}
-        className="grid size-11 place-items-center rounded-full border border-line text-stone cursor-pointer hover:text-white">
+        className="grid size-11 place-items-center rounded-full bg-white/10 text-stone cursor-pointer hover:text-white">
         <Icon name={open ? "close" : "menu"} size={20} />
       </button>
       {open && (
-        <nav id="menu-movil" aria-label="Menú principal" className="absolute inset-x-0 top-full border-b border-line bg-ink px-5 pt-3 pb-5">
+        <nav id="menu-movil" aria-label="Menú principal" className="absolute inset-x-0 top-full border-b border-white/10 bg-ink px-5 pt-3 pb-5">
           <button className={item} onClick={pick(() => onSection("portafolio"))}>Portafolio</button>
           <button className={item} onClick={pick(() => onSection("sobre-mi"))}>Sobre mí</button>
           <button className={item} onClick={pick(() => onSection("backstage"))}>Backstage</button>
           <button className={item} onClick={pick(() => onSection("servicios"))}>Planes y servicios</button>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <button className={`${btnGold} w-full`} onClick={pick(onBook)}><Icon name="cal" />Agendar sesión</button>
-            <a className={`${btnDark} w-full`} href={WA} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}><Icon name="wa" />Cotizar por WhatsApp</a>
+            <a className={`${btnStone} w-full`} href={WA} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}><Icon name="wa" />Cotizar por WhatsApp</a>
           </div>
         </nav>
       )}

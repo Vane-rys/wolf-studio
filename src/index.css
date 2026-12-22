@@ -15,6 +15,13 @@
   --color-error: #F0506E;
   --color-error-soft: #FF9DB0;
   --color-success: #7FB08A;
+  --shadow-card: 0 28px 50px -28px rgb(0 0 0 / 0.65);
+  --animate-marquee: marquee 45s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
 }
 
 /* Alto del header fijo: lo usan los headers y el scroll-margin-top de los anclajes. */
@@ -47,3 +54,14 @@
 
 /* Fotos y videos: sin arrastre ni selección, y sin menú largo al mantener presionado en iPhone. */
 img, video { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
+
+/* Selectores con flecha propia, separada del borde derecho (la nativa queda pegada). */
+.select-arrow {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 3rem;
+  background-repeat: no-repeat;
+  background-position: right 1.1rem center;
+  background-size: 1rem;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B5B5B5' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");
+}

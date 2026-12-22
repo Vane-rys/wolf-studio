@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { WA, brands, coverOf, enfoqueOf } from "./data";
 import Lightbox from "./Lightbox";
+import { ScrollProgress } from "./motion";
 import { VideoTile, VideoViewer } from "./Video";
 import { usePortfolio, ErrorBox } from "./portfolio";
 import { Icon, Footer, SubHeader, btnGold, btnDark } from "./ui";
@@ -41,6 +42,7 @@ export default function Detail({ id, onSelect, onBack, onBook, onHome, onList, o
 
   const shell = (children: ReactNode) => (
     <div>
+      <ScrollProgress />
       <SubHeader onBack={onBack} onBook={onBook} onHome={onHome} />
       <main className="mx-auto max-w-6xl px-5 py-8">{children}</main>
       <Footer />
@@ -50,7 +52,7 @@ export default function Detail({ id, onSelect, onBack, onBook, onHome, onList, o
   if (status === "loading") return shell(
     <div role="status" aria-live="polite" className="animate-pulse">
       <p className="sr-only">Cargando sesión...</p>
-      <div className="grid overflow-hidden rounded-3xl border border-line bg-card md:grid-cols-[1.4fr_1fr]">
+      <div className="grid overflow-hidden rounded-3xl bg-card shadow-card md:grid-cols-[1.4fr_1fr]">
         <div className="h-72 bg-line/40 md:h-auto md:min-h-[400px]" />
         <div className="space-y-4 p-7"><div className="h-4 w-1/3 rounded bg-line/50" /><div className="h-8 w-4/5 rounded bg-line/50" /><div className="h-4 w-full rounded bg-line/40" /><div className="h-4 w-3/4 rounded bg-line/40" /></div>
       </div>
@@ -73,14 +75,14 @@ export default function Detail({ id, onSelect, onBack, onBook, onHome, onList, o
 
   return shell(
     <>
-      <section className="grid overflow-hidden rounded-3xl border border-line bg-card md:grid-cols-[1fr_1.1fr]">
+      <section className="grid overflow-hidden rounded-3xl bg-card shadow-card md:grid-cols-[1fr_1.1fr]">
         {cover ? <img src={cover} alt={s.fotos[0]?.alt ?? s.titulo} style={{ objectPosition: enfoqueOf(s) }} className="aspect-[4/5] w-full object-cover" /> : <div className="aspect-[4/5] bg-deep" />}
         <div className="p-7">
           <span className="inline-block rounded-full bg-deep px-3 py-1 text-xs font-medium tracking-wide text-stone">{s.marca}</span>
           <h1 className="mt-5 break-words text-3xl md:text-4xl">{s.titulo}</h1>
           {s.descripcion && <p className="mt-4 text-sm leading-relaxed text-fog">{s.descripcion}</p>}
           {facts.length > 0 && (
-            <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-line pt-5">
+            <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-white/10 pt-5">
               {facts.map(([k, v]) => (
                 <div key={k}><dt className="text-xs font-medium uppercase tracking-[0.12em] text-fog">{k}</dt><dd className="mt-1 text-sm">{v}</dd></div>
               ))}
@@ -94,7 +96,7 @@ export default function Detail({ id, onSelect, onBack, onBook, onHome, onList, o
         <span className="text-xs font-medium uppercase tracking-[0.12em] text-fog">{s.fotos.length} {s.fotos.length === 1 ? "foto" : "fotos"}</span>
       </div>
       {s.fotos.length === 0 ? (
-        <p className="mt-5 rounded-2xl border border-line bg-card p-6 text-sm text-fog">Estoy subiendo las fotos de esta sesión.</p>
+        <p className="mt-5 rounded-2xl bg-card p-6 text-sm text-fog">Estoy subiendo las fotos de esta sesión.</p>
       ) : (
         // Mosaico: las fotos se reparten en orden por filas (1, 2, 3, 1, 2, 3...), cada columna respeta la proporción de sus fotos.
         <div ref={grid} className="mt-5 flex items-start gap-4">
@@ -121,7 +123,7 @@ export default function Detail({ id, onSelect, onBack, onBook, onHome, onList, o
       {video && bts && <VideoViewer v={bts} onClose={() => setVideo(false)} />}
       {lb !== null && <Lightbox photos={s.fotos} index={lb} onIndex={setLb} onClose={closeLb} />}
 
-      <nav aria-label="Más sesiones" className="mt-10 border-t border-line pt-8">
+      <nav aria-label="Más sesiones" className="mt-10 border-t border-white/10 pt-8">
         <div className="grid gap-3 sm:grid-cols-2">
           {prev ? <button onClick={() => onSelect(prev.id)} className={`${btnDark} !justify-start text-left`}><span className="rotate-180"><Icon name="right" size={14} /></span><span className="min-w-0"><span className="block text-xs text-fog">Sesión anterior</span><span className="block truncate">{prev.titulo}</span></span></button> : <span />}
           {next ? <button onClick={() => onSelect(next.id)} className={`${btnDark} !justify-end text-right`}><span className="min-w-0"><span className="block text-xs text-fog">Sesión siguiente</span><span className="block truncate">{next.titulo}</span></span><Icon name="right" size={14} /></button> : <span />}
@@ -129,7 +131,7 @@ export default function Detail({ id, onSelect, onBack, onBook, onHome, onList, o
         <p className="mt-5 text-center"><button onClick={() => onList(b.line)} className="min-h-11 text-sm text-stone underline underline-offset-4 cursor-pointer hover:text-white">Ver todas las sesiones de {s.marca}</button></p>
       </nav>
 
-      <section className="mt-12 flex flex-col gap-6 rounded-3xl border border-line bg-card p-7 md:flex-row md:items-center md:justify-between">
+      <section className="mt-12 flex flex-col gap-6 rounded-3xl bg-card shadow-card p-7 md:flex-row md:items-center md:justify-between">
         <div className="max-w-lg">
           <h2 className="text-2xl">¿Quieres una sesión con este estilo?</h2>
           <p className="mt-2 text-sm text-fog">Si es una sesión en estudio, agenda tu fecha en el formulario con abono del 50%. Si es un evento, escríbeme por WhatsApp y lo cotizamos.</p>

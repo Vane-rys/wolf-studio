@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { WA, EMAIL, AGENDA_API, blocks, blockLabel, parseISO, fetchAvailability, sendBooking, waLink, planOptions, type Day } from "./data";
-import { Icon, Footer, SubHeader, btnGold, btnDark } from "./ui";
+import { Icon, Footer, SubHeader, btnGold, btnStone } from "./ui";
 
 export type Request = { type: string; date: string; slot: string; name: string; email: string; mode: "online" | "whatsapp" };
 type Props = { plan?: string; onBack: () => void; onHome: () => void; onDone: (r: Request) => void };
@@ -45,7 +45,7 @@ const bank: { k: string; v: string; copy?: boolean }[] = [
 function Section({ title, aside, children }: { title: string; aside?: string; children: ReactNode }) {
   return (
     <fieldset className="min-w-0 space-y-4">
-      <legend className="mb-1 flex w-full items-baseline justify-between gap-3 border-b border-line pb-2">
+      <legend className="mb-1 flex w-full items-baseline justify-between gap-3 border-b border-white/10 pb-2">
         <span className="font-serif text-xl font-semibold">{title}</span>
         {aside && <span className="text-xs font-medium uppercase tracking-[0.12em] text-fog">{aside}</span>}
       </legend>
@@ -69,15 +69,15 @@ function CopyBtn({ text, label, all, small }: { text: string; label: string; all
   const copy = async () => { await copyText(text); setOk(true); setTimeout(() => setOk(false), 1500); };
   return (
     <button type="button" onClick={copy} aria-label={`Copiar ${label}`}
-      className={`min-h-11 rounded-full border border-line bg-deep text-xs font-semibold text-stone cursor-pointer transition hover:border-fog ${small ? "shrink-0 px-4" : "w-full px-4 py-2.5"}`}>
+      className={`min-h-11 rounded-full bg-card text-xs font-semibold text-stone cursor-pointer transition hover:border-fog ${small ? "shrink-0 px-4" : "w-full px-4 py-2.5"}`}>
       {ok ? (small ? "Copiado" : "Datos copiados") : all ? "Copiar todos los datos" : "Copiar"}
     </button>
   );
 }
 
-function BankCard() {
+function BankCard({ tone = "bg-deep" }: { tone?: string }) {
   return (
-    <div className="rounded-2xl border border-line bg-deep p-5">
+    <div className={`rounded-2xl ${tone} p-5`}>
       <div className="flex items-start justify-between">
         <div>
           <p className="text-sm font-semibold">Datos de transferencia (50%)</p>
@@ -228,14 +228,14 @@ export default function Booking({ plan, onBack, onHome, onDone }: Props) {
     <div>
       <SubHeader onBack={onBack} onHome={onHome} />
       <main className="mx-auto max-w-6xl px-3 py-6 sm:px-5">
-        <div className="grid gap-6 rounded-3xl border border-line bg-card p-4 sm:p-8 lg:grid-cols-[0.85fr_1.4fr]">
+        <div className="grid gap-6 rounded-3xl bg-card shadow-card p-4 sm:p-8 lg:grid-cols-[0.85fr_1.4fr]">
           <aside className="min-w-0 space-y-5">
             <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.12em] text-fog"><Icon name="cal" size={13} />AGENDAMIENTO ONLINE · SESIONES EN ESTUDIO</p>
             <h1 className="text-3xl leading-tight sm:text-4xl">Agenda tu sesión en estudio</h1>
             <p className="text-sm text-fog">Te doy la bienvenida a Wolf Studio. Gracias por confiar en mí para capturar tu esencia. {ONLINE ? "Completa los pasos y tu hora queda reservada al enviar la solicitud." : "Completa los pasos y envíame tu solicitud por WhatsApp junto con el comprobante para reservar tu hora."}</p>
 
             {/* Móvil: avisos plegables arriba del formulario */}
-            <details className="group rounded-2xl border border-line bg-card lg:hidden">
+            <details className="group rounded-2xl bg-deep lg:hidden">
               <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-5 py-2 text-sm font-semibold text-stone [&::-webkit-details-marker]:hidden">
                 <span className="flex items-center gap-2"><Icon name="info" />Avisos importantes</span>
                 <span className="transition group-open:rotate-180"><Icon name="chevron" size={16} /></span>
@@ -244,18 +244,18 @@ export default function Booking({ plan, onBack, onHome, onDone }: Props) {
             </details>
 
             {/* Escritorio: panel lateral */}
-            <div className="hidden rounded-2xl border border-line bg-card p-5 lg:block">
+            <div className="hidden rounded-2xl bg-deep p-5 lg:block">
               <p className="flex items-center gap-2 text-sm font-semibold text-stone"><Icon name="info" />Avisos importantes</p>
               <ul className="mt-3 space-y-2 text-sm text-stone">{notices.map((n, i) => <li key={i}>• {n}</li>)}</ul>
             </div>
-            <div className="hidden lg:block"><BankCard /></div>
-            <div className="hidden rounded-2xl border border-line bg-ink/50 p-5 lg:block">
+            <div className="hidden lg:block"><BankCard tone="bg-deep" /></div>
+            <div className="hidden rounded-2xl bg-deep p-5 lg:block">
               <p className="text-sm text-stone">¿Dudas sobre disponibilidad o sesiones especiales? Escríbeme.</p>
-              <div className="mt-3"><a href={WA} target="_blank" rel="noreferrer" className={`${btnDark} !px-4 !py-2 text-xs`}><Icon name="wa" />Hablar por WhatsApp</a></div>
+              <div className="mt-3"><a href={WA} target="_blank" rel="noreferrer" className={`${btnStone} !px-4 !py-2 text-xs`}><Icon name="wa" />Hablar por WhatsApp</a></div>
             </div>
           </aside>
 
-          <form onSubmit={submit} noValidate className="min-w-0 space-y-8 rounded-2xl border border-line bg-deep p-5 sm:p-7">
+          <form onSubmit={submit} noValidate className="min-w-0 space-y-8 rounded-2xl bg-deep p-5 sm:p-7">
             {/* Trampa para bots: invisible para personas */}
             <input type="text" name="website" value={v.website} onChange={set("website")} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
@@ -272,7 +272,7 @@ export default function Booking({ plan, onBack, onHome, onDone }: Props) {
 
             <Section title="2. Tipo de sesión">
               <div><label htmlFor="f-type" className="mb-1.5 block text-xs text-stone">¿Qué plan quieres reservar? *</label>
-                <select {...ap("type")} value={v.type} onChange={set("type")} className={cls("type")}>
+                <select {...ap("type")} value={v.type} onChange={set("type")} className={`${cls("type")} select-arrow`}>
                   <option value="">Selecciona un plan</option>
                   {planOptions.map((o) => <option key={o.slug} value={o.slug}>{o.label}</option>)}
                 </select><ErrorMsg id="type" msg={errors.type} /></div>
@@ -297,14 +297,14 @@ export default function Booking({ plan, onBack, onHome, onDone }: Props) {
                     <p className="flex items-start gap-2"><span className="mt-0.5 text-error"><Icon name="info" size={16} /></span>No pude cargar los horarios. Revisa tu conexión e inténtalo de nuevo.</p>
                     <div className="mt-3 flex flex-wrap gap-2">
                       <button type="button" onClick={load} className={`${btnGold} !px-5`}>Reintentar</button>
-                      <a href={WA} target="_blank" rel="noreferrer" className={`${btnDark} !px-5`}><Icon name="wa" />Escríbeme por WhatsApp</a>
+                      <a href={WA} target="_blank" rel="noreferrer" className={`${btnStone} !px-5`}><Icon name="wa" />Escríbeme por WhatsApp</a>
                     </div>
                   </div>
                 )}
                 {noneFree && (
-                  <div className="rounded-xl border border-line bg-card p-4 text-sm text-stone">
+                  <div className="rounded-xl bg-card p-4 text-sm text-stone">
                     <p>Por ahora no tengo horas disponibles en las próximas semanas.</p>
-                    <a href={WA} target="_blank" rel="noreferrer" className={`${btnDark} mt-3 !px-5`}><Icon name="wa" />Consultar por WhatsApp</a>
+                    <a href={WA} target="_blank" rel="noreferrer" className={`${btnStone} mt-3 !px-5`}><Icon name="wa" />Consultar por WhatsApp</a>
                   </div>
                 )}
                 {status === "ready" && !noneFree && (
@@ -357,13 +357,13 @@ export default function Booking({ plan, onBack, onHome, onDone }: Props) {
 
             <Section title="4. Uso de tus fotos">
               <div><label htmlFor="f-share" className="mb-1.5 block text-xs text-stone">¿Deseas que comparta una o dos fotos en mis redes? *</label>
-                <select {...ap("share")} value={v.share} onChange={set("share")} className={cls("share")}>
+                <select {...ap("share")} value={v.share} onChange={set("share")} className={`${cls("share")} select-arrow`}>
                   <option value="">Selecciona una opción</option>
                   <option value="si">Sí, me gustaría aparecer en el Instagram de Wolf Studio</option>
                   <option value="no">No, prefiero mantenerlas privadas</option>
                 </select><ErrorMsg id="share" msg={errors.share} /></div>
               <div><label htmlFor="f-video" className="mb-1.5 block text-xs text-stone">¿Autorizas aparecer en un breve video detrás de cámara durante tu sesión? *</label>
-                <select {...ap("video")} value={v.video} onChange={set("video")} className={cls("video")}>
+                <select {...ap("video")} value={v.video} onChange={set("video")} className={`${cls("video")} select-arrow`}>
                   <option value="">Selecciona una opción</option>
                   <option value="si">Sí, autorizo que se grabe y publique contenido detrás de cámara</option>
                   <option value="no">No autorizo grabación</option>
@@ -372,7 +372,7 @@ export default function Booking({ plan, onBack, onHome, onDone }: Props) {
             </Section>
 
             <Section title="5. Comprobante de transferencia (abono 50%)">
-              <div className="lg:hidden"><BankCard /></div>
+              <div className="lg:hidden"><BankCard tone="bg-card" /></div>
               {ONLINE ? (
                 <div>
                   <label htmlFor="f-file" className={`flex cursor-pointer flex-col items-center gap-2 rounded-2xl border-2 border-dashed px-4 py-8 text-center transition hover:border-fog focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-gold ${errors.file ? "border-error" : "border-field"}`}>
@@ -384,12 +384,12 @@ export default function Booking({ plan, onBack, onHome, onDone }: Props) {
                   <ErrorMsg id="file" msg={errors.file} />
                 </div>
               ) : (
-                <p className="rounded-2xl border border-line bg-card p-5 text-sm text-stone">Al enviar la solicitud se abre WhatsApp con tus datos. Adjunta ahí la captura del comprobante y te confirmo la hora en un máximo de 24 horas.</p>
+                <p className="rounded-2xl bg-card p-5 text-sm text-stone">Al enviar la solicitud se abre WhatsApp con tus datos. Adjunta ahí la captura del comprobante y te confirmo la hora en un máximo de 24 horas.</p>
               )}
             </Section>
 
             <Section title="6. Contrato">
-              <div className="space-y-4 rounded-2xl border border-line bg-card p-5">
+              <div className="space-y-4 rounded-2xl bg-card p-5">
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
                   <h3 className="min-w-0 text-base">Contrato / Consentimiento de sesión fotográfica</h3>
                   <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex min-h-11 shrink-0 items-center gap-1 self-start text-left text-xs font-medium uppercase tracking-[0.12em] text-stone cursor-pointer sm:self-auto sm:text-right">
@@ -420,7 +420,7 @@ export default function Booking({ plan, onBack, onHome, onDone }: Props) {
               {sendError && (
                 <div role="alert" className="mb-4 rounded-xl border border-error/40 bg-error/10 p-4 text-sm text-error-soft">
                   <p className="flex items-start gap-2"><span className="mt-0.5 text-error"><Icon name="info" size={16} /></span>{sendError}</p>
-                  <a href={WA} target="_blank" rel="noreferrer" className={`${btnDark} mt-3 !px-5`}><Icon name="wa" />Escríbeme por WhatsApp</a>
+                  <a href={WA} target="_blank" rel="noreferrer" className={`${btnStone} mt-3 !px-5`}><Icon name="wa" />Escríbeme por WhatsApp</a>
                 </div>
               )}
               <button type="submit" disabled={sending} aria-busy={sending} className={`${btnGold} w-full !py-4 disabled:cursor-not-allowed disabled:opacity-60`}>
@@ -431,9 +431,9 @@ export default function Booking({ plan, onBack, onHome, onDone }: Props) {
             </div>
           </form>
 
-          <div className="rounded-2xl border border-line bg-ink/50 p-5 lg:hidden">
+          <div className="rounded-2xl bg-deep p-5 lg:hidden">
             <p className="text-sm text-stone">¿Dudas sobre disponibilidad o sesiones especiales? Escríbeme.</p>
-            <div className="mt-3"><a href={WA} target="_blank" rel="noreferrer" className={`${btnDark} !px-4 !py-2 text-xs`}><Icon name="wa" />Hablar por WhatsApp</a></div>
+            <div className="mt-3"><a href={WA} target="_blank" rel="noreferrer" className={`${btnStone} !px-4 !py-2 text-xs`}><Icon name="wa" />Hablar por WhatsApp</a></div>
           </div>
         </div>
       </main>
