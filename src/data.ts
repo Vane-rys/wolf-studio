@@ -24,7 +24,7 @@ export type SesionFila = {
 export type Session = SesionFila;
 
 export const brands: Record<Marca, { line: "evento" | "estudio"; handle: string; title: string; more: string }> = {
-  "Wolf PH": { line: "evento", handle: "@xwolf.ph", title: "Wolf PH · Eventos", more: "eventos" },
+  "Wolf PH": { line: "evento", handle: "@xwolf.ph", title: "Wolf PH · Fotografía profesional", more: "fotografía profesional" },
   "Wolf Studio": { line: "estudio", handle: "@wolf.studio.cl", title: "Wolf Studio · Sesiones en estudio", more: "sesiones en estudio" },
 };
 export const brandOfLine = (line: "evento" | "estudio"): Marca => (line === "evento" ? "Wolf PH" : "Wolf Studio");
@@ -40,7 +40,7 @@ const galeria = (id: string, alt: string, portada: number): { portada: string; f
 };
 
 const filas: SesionFila[] = [
-  // ---------------- WOLF PH · EVENTOS ----------------
+  // ---------------- WOLF PH · FOTOGRAFÍA PROFESIONAL ----------------
   { id: "festival-juventud", marca: "Wolf PH", titulo: "Festival de la Juventud El Tabo", categoria: "Festivales", lugar: "El Tabo",
     descripcion: "Cobertura de un festival al aire libre: escenario, artistas, cosplayers y público durante todo el día.",
     entrega: "18 fotos editadas", ...galeria("festival", "Festival de la Juventud en El Tabo", 4), publicada: "sí", autorizada: "sí", orden: 1 },

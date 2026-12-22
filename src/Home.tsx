@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { plans, testimonials, SHOW_TESTIMONIALS, WA, EMAIL, brands, backstageMain, backstageCards, type Marca, type Video } from "./data";
 import { VideoTile, VideoViewer } from "./Video";
-import { usePortfolio, GridSkeleton, ErrorBox, SectionedGrid } from "./portfolio";
+import { usePortfolio, GridSkeleton, ErrorBox, SessionCard } from "./portfolio";
 import { Icon, Logo, MobileMenu, Footer, btnGold, btnDark } from "./ui";
 
 type Props = { onOpen: (id: string) => void; onBook: (plan?: string) => void; onMore: (line: "evento" | "estudio") => void; onSection: (s: string) => void };
@@ -64,7 +64,21 @@ export default function Home({ onOpen, onBook, onMore, onSection }: Props) {
                   <h3 className="text-2xl">{b.title}</h3>
                   <span className="text-xs font-medium tracking-wide text-fog">{b.handle}</span>
                 </div>
-                <SectionedGrid items={items} onOpen={onOpen} />
+                <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {items.slice(0, 4).map((s, i) => (
+                    <div key={s.id} className={i === 3 ? "hidden sm:block lg:hidden" : ""}><SessionCard s={s} onOpen={onOpen} /></div>
+                  ))}
+                </div>
+                {items.length > 3 && (
+                  <div className="mt-6 text-center">
+                    <button onClick={() => onMore(b.line)} className={`${btnDark} sm:max-lg:hidden`}>Ver todas <Icon name="right" size={14} /></button>
+                  </div>
+                )}
+                {items.length > 4 && (
+                  <div className="mt-6 hidden text-center sm:max-lg:block">
+                    <button onClick={() => onMore(b.line)} className={btnDark}>Ver todas <Icon name="right" size={14} /></button>
+                  </div>
+                )}
               </div>
             );
           })}

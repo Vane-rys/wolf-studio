@@ -135,7 +135,7 @@ export default function Detail({ id, onSelect, onBack, onBook, onHome, onList, o
           <p className="mt-2 text-sm text-fog">Si es una sesión en estudio, agenda tu fecha en el formulario con abono del 50%. Si es un evento, escríbeme por WhatsApp y lo cotizamos.</p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <a href={WA} target="_blank" rel="noreferrer" className={btnDark}><Icon name="wa" />{b.line === "evento" ? "Cotizar evento por WhatsApp" : "Cotizar por WhatsApp"}</a>
+          <a href={WA} target="_blank" rel="noreferrer" className={btnDark}><Icon name="wa" />Cotizar por WhatsApp</a>
           {b.line === "estudio" && <button onClick={onBook} className={btnGold}><Icon name="cal" />Agendar sesión en estudio</button>}
         </div>
       </section>
