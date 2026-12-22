@@ -64,3 +64,24 @@ export function SessionCard({ s, onOpen }: { s: Session; onOpen: (id: string) =>
     </button>
   );
 }
+
+// Agrupa las sesiones por sección (su categoría), en el orden en que aparecen.
+export function SectionedGrid({ items, onOpen }: { items: Session[]; onOpen: (id: string) => void }) {
+  const secciones: { nombre: string; items: Session[] }[] = [];
+  for (const s of items) {
+    const g = secciones.find((x) => x.nombre === s.categoria);
+    if (g) g.items.push(s); else secciones.push({ nombre: s.categoria, items: [s] });
+  }
+  return (
+    <div className="mt-6 space-y-10">
+      {secciones.map((g) => (
+        <section key={g.nombre} aria-label={g.nombre}>
+          <h4 className="border-b border-line pb-2 text-xs font-medium uppercase tracking-[0.12em] text-stone">{g.nombre}</h4>
+          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {g.items.map((s) => <SessionCard key={s.id} s={s} onOpen={onOpen} />)}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}

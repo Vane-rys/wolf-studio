@@ -72,7 +72,7 @@ const filas: SesionFila[] = [
     descripcion: "Registro documental de una manifestación en el centro de la ciudad.",
     entrega: "9 fotos editadas", ...galeria("foto-documental", "Manifestantes en una marcha en el centro de la ciudad", 1), publicada: "sí", autorizada: "sí", orden: 10 },
 
-  { id: "constructora-malpo", marca: "Wolf PH", titulo: "Casa Piloto Constructora Malpo", categoria: "Fotografía inmobiliaria", lugar: "Casa piloto",
+  { id: "constructora-malpo", marca: "Wolf PH", titulo: "Casa Piloto Constructora Malpo", categoria: "Inmobiliaria", lugar: "Casa piloto",
     descripcion: "Fotografía de arquitectura e interiores para Constructora Malpo: la fachada, el patio y cada espacio de la casa piloto, con luz natural y ambientes listos para mostrar.",
     entrega: "41 fotos editadas", ...galeria("constructora-malpo", "Casa piloto de Constructora Malpo", 2), publicada: "sí", autorizada: "sí", orden: 11 },
 
