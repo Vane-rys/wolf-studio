@@ -18,7 +18,7 @@ export type Marca = "Wolf Studio" | "Wolf PH";
 export type Foto = { src: string; ancho: number; alto: number; alt: string };
 export type SesionFila = {
   id: string; marca: Marca; titulo: string; categoria: string;
-  lugar?: string; descripcion?: string; entrega?: string; portada?: string; backstage?: string;
+  lugar?: string; descripcion?: string; entrega?: string; portada?: string; backstage?: string; enfoque?: string;
   fotos: Foto[]; publicada: "sí" | "no"; autorizada: "sí" | "no"; orden: number;
 };
 export type Session = SesionFila;
@@ -29,6 +29,9 @@ export const brands: Record<Marca, { line: "evento" | "estudio"; handle: string;
 };
 export const brandOfLine = (line: "evento" | "estudio"): Marca => (line === "evento" ? "Wolf PH" : "Wolf Studio");
 export const coverOf = (s: SesionFila) => s.portada ?? s.fotos[0]?.src;
+// Encuadre de la portada cuando la foto se recorta: por defecto sesgado hacia arriba, donde suele estar el rostro.
+// Se puede ajustar por sesión con el campo "enfoque" (por ejemplo "50% 5%" para subir más el encuadre).
+export const enfoqueOf = (s: SesionFila) => s.enfoque ?? "50% 20%";
 
 // Fotos reales: public/fotos/<id>/01.webp, 02.webp ... (tamaños en src/fotos.ts).
 // La foto de portada pasa al primer lugar de la galería; el resto sigue el orden de los archivos.
@@ -52,7 +55,7 @@ const filas: SesionFila[] = [
     entrega: "8 fotos editadas", ...galeria("banda-de-rock", "Banda de rock con overoles rojos en un show al aire libre", 4), publicada: "sí", autorizada: "sí", orden: 3 },
   { id: "cosplay-evento", marca: "Wolf PH", titulo: "Cosplay en Evento", categoria: "Eventos otaku y cosplay", lugar: "Distintos eventos",
     descripcion: "Retratos de cosplayers en eventos al aire libre, con luz natural y la personalidad de cada personaje.",
-    entrega: "11 fotos editadas", ...galeria("cosplay", "Cosplayer posando en un evento al aire libre", 3), publicada: "sí", autorizada: "sí", orden: 4 },
+    entrega: "11 fotos editadas", ...galeria("cosplay", "Cosplayer posando en un evento al aire libre", 3), enfoque: "50% 0%", publicada: "sí", autorizada: "sí", orden: 4 },
   { id: "show-circense", marca: "Wolf PH", titulo: "Show Circense", categoria: "Shows en vivo", lugar: "Melipilla",
     descripcion: "Malabares, zancos y acrobacia aérea en un evento al aire libre.",
     entrega: "6 fotos editadas", ...galeria("show-circense", "Artista circense en un evento al aire libre", 5), publicada: "sí", autorizada: "sí", orden: 5 },
@@ -67,7 +70,7 @@ const filas: SesionFila[] = [
     entrega: "4 fotos editadas", ...galeria("catalogo-e-commerce", "Modelo con body para catálogo de tienda en línea", 3), publicada: "sí", autorizada: "sí", orden: 5 },
   { id: "vestidos-fiesta", marca: "Wolf PH", titulo: "Vestidos de Fiesta", categoria: "Moda y catálogo", lugar: "Casa Lamarca",
     descripcion: "Sesión de moda al aire libre con vestidos de fiesta, entre jardín, glicinas y muros de ladrillo.",
-    entrega: "8 fotos editadas", ...galeria("vestidos-de-fiesta", "Modelo con vestido de fiesta en un jardín", 5), publicada: "sí", autorizada: "sí", orden: 9 },
+    entrega: "8 fotos editadas", ...galeria("vestidos-de-fiesta", "Modelo con vestido de fiesta en un jardín", 5), enfoque: "50% 0%", publicada: "sí", autorizada: "sí", orden: 9 },
   { id: "foto-documental", marca: "Wolf PH", titulo: "Foto Documental", categoria: "Documental", lugar: "Santiago", backstage: "/video/creacion-contenido-01.mp4",
     descripcion: "Registro documental de una manifestación en el centro de la ciudad.",
     entrega: "9 fotos editadas", ...galeria("foto-documental", "Manifestantes en una marcha en el centro de la ciudad", 1), publicada: "sí", autorizada: "sí", orden: 10 },
@@ -79,13 +82,13 @@ const filas: SesionFila[] = [
   // ---------------- WOLF STUDIO · ESTUDIO ----------------
   { id: "book", marca: "Wolf Studio", titulo: "Book Personal en Blanco y Negro", categoria: "Book personal", lugar: "Estudio Melipilla",
     descripcion: "Sesión Book en mi estudio, en blanco y negro, con asesoría de poses y luz suave.",
-    entrega: "3 fotos editadas", ...galeria("book", "Retrato en blanco y negro de una mujer en estudio", 1), publicada: "sí", autorizada: "sí", orden: 1 },
+    entrega: "3 fotos editadas", ...galeria("book", "Retrato en blanco y negro de una mujer en estudio", 1), enfoque: "50% 0%", publicada: "sí", autorizada: "sí", orden: 1 },
   { id: "bailarin", marca: "Wolf Studio", titulo: "Retrato de Bailarín", categoria: "Retrato", lugar: "Estudio Melipilla",
     descripcion: "Retratos de estudio con luz dirigida y fondos limpios, pensados para portafolio personal.",
     entrega: "3 fotos editadas", ...galeria("bailarin", "Retrato de estudio de un bailarín", 2), publicada: "sí", autorizada: "sí", orden: 2 },
   { id: "embarazo", marca: "Wolf Studio", titulo: "Sesión de Embarazo", categoria: "Embarazo", lugar: "Estudio Melipilla", backstage: "/video/backstage-02.mp4",
     descripcion: "Sesión de embarazo en pareja, en mi estudio, con fondo neutro y un ambiente tranquilo.",
-    entrega: "4 fotos editadas", ...galeria("embarazo", "Pareja esperando un bebé en sesión de estudio", 2), publicada: "sí", autorizada: "sí", orden: 3 },
+    entrega: "4 fotos editadas", ...galeria("embarazo", "Pareja esperando un bebé en sesión de estudio", 2), enfoque: "50% 0%", publicada: "sí", autorizada: "sí", orden: 3 },
   { id: "infantil", marca: "Wolf Studio", titulo: "Sesión Infantil", categoria: "Infantil", lugar: "Estudio Melipilla", backstage: "/video/backstage-03.mp4",
     descripcion: "Sesión infantil en estudio, con accesorios y mucho tiempo para jugar.",
     entrega: "3 fotos editadas", ...galeria("infantil", "Niña pequeña sonriendo en sesión de estudio", 2), publicada: "sí", autorizada: "sí", orden: 4 },

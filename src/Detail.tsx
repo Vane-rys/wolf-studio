@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { WA, brands, coverOf } from "./data";
+import { WA, brands, coverOf, enfoqueOf } from "./data";
 import Lightbox from "./Lightbox";
 import { VideoTile, VideoViewer } from "./Video";
 import { usePortfolio, ErrorBox } from "./portfolio";
@@ -74,7 +74,7 @@ export default function Detail({ id, onSelect, onBack, onBook, onHome, onList, o
   return shell(
     <>
       <section className="grid overflow-hidden rounded-3xl border border-line bg-card md:grid-cols-[1fr_1.1fr]">
-        {cover ? <img src={cover} alt={s.fotos[0]?.alt ?? s.titulo} className="aspect-[4/5] w-full object-cover" /> : <div className="aspect-[4/5] bg-deep" />}
+        {cover ? <img src={cover} alt={s.fotos[0]?.alt ?? s.titulo} style={{ objectPosition: enfoqueOf(s) }} className="aspect-[4/5] w-full object-cover" /> : <div className="aspect-[4/5] bg-deep" />}
         <div className="p-7">
           <span className="inline-block rounded-full bg-deep px-3 py-1 text-xs font-medium tracking-wide text-stone">{s.marca}</span>
           <h1 className="mt-5 break-words text-3xl md:text-4xl">{s.titulo}</h1>

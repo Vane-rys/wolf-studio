@@ -1,18 +1,21 @@
 import { useEffect, useState } from "react";
 import { brandOfLine, brands } from "./data";
-import { usePortfolio, GridSkeleton, ErrorBox, SectionedGrid } from "./portfolio";
+import { usePortfolio, GridSkeleton, ErrorBox, SessionCard } from "./portfolio";
 import { Footer, SubHeader, btnDark } from "./ui";
 
 type Props = { line: "evento" | "estudio"; onOpen: (id: string) => void; onBack: () => void; onBook: () => void; onHome: () => void; onPortfolio: () => void };
+const PAGE = 12;
 
 export default function List({ line, onOpen, onBack, onBook, onHome, onPortfolio }: Props) {
   const marca = brandOfLine(line);
   const b = brands[marca];
   const { status, sessions, reload } = usePortfolio();
   const [cat, setCat] = useState("Todas");
+  const [shown, setShown] = useState(PAGE);
   const mine = sessions.filter((s) => s.marca === marca);
   const cats = Array.from(new Set(mine.map((s) => s.categoria)));
   const filtered = cat === "Todas" ? mine : mine.filter((s) => s.categoria === cat);
+  useEffect(() => { setShown(PAGE); }, [cat]);
   useEffect(() => { if (cat !== "Todas" && !cats.includes(cat)) setCat("Todas"); }, [cats.join("|")]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
@@ -21,7 +24,7 @@ export default function List({ line, onOpen, onBack, onBook, onHome, onPortfolio
       <main className="mx-auto max-w-6xl px-5 py-10">
         <h1 className="text-4xl">{b.title}</h1>
         <p className="mt-2 text-xs font-medium tracking-wide text-fog">{b.handle}</p>
-        <p className="mt-2 max-w-md text-sm text-fog">Sesiones agrupadas por sección. Elige una para ver su galería completa.</p>
+        <p className="mt-2 max-w-md text-sm text-fog">Todas las sesiones. Elige una para ver su galería completa.</p>
 
         {status === "loading" && <GridSkeleton n={6} />}
         {status === "error" && <ErrorBox onRetry={reload} />}
@@ -41,7 +44,15 @@ export default function List({ line, onOpen, onBack, onBook, onHome, onPortfolio
                 ))}
               </div>
             )}
-            <div className="mt-2"><SectionedGrid items={filtered} onOpen={onOpen} /></div>
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {filtered.slice(0, shown).map((s) => <SessionCard key={s.id} s={s} onOpen={onOpen} />)}
+            </div>
+            {filtered.length > shown && (
+              <div className="mt-8 text-center">
+                <p className="mb-3 text-xs text-fog" aria-live="polite">Mostrando {shown} de {filtered.length}</p>
+                <button onClick={() => setShown(shown + PAGE)} className={btnDark}>Cargar más</button>
+              </div>
+            )}
           </>
         )}
       </main>

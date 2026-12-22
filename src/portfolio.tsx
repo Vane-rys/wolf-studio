@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { coverOf, fetchPortfolio, type Session } from "./data";
+import { coverOf, enfoqueOf, fetchPortfolio, type Session } from "./data";
 import { Icon, btnGold } from "./ui";
 
 let cache: Session[] | null = null;
@@ -51,37 +51,17 @@ export function SessionCard({ s, onOpen }: { s: Session; onOpen: (id: string) =>
   const cover = coverOf(s);
   return (
     <button onClick={() => onOpen(s.id)} className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-line bg-card text-left cursor-pointer transition hover:border-fog">
-      <div className="relative aspect-[4/5] w-full shrink-0 overflow-hidden bg-deep">
-        {cover && <img src={cover} alt={s.fotos[0]?.alt ?? s.titulo} loading="lazy" className="size-full object-cover transition duration-500 group-hover:scale-105" />}
+      <div className="relative aspect-square w-full shrink-0 overflow-hidden bg-deep">
+        {cover && <img src={cover} alt={s.fotos[0]?.alt ?? s.titulo} loading="lazy" style={{ objectPosition: enfoqueOf(s) }} className="size-full object-cover transition duration-500 group-hover:scale-105" />}
+        <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-white/20 bg-deep/85 px-3 py-1 text-xs font-medium tracking-wide text-stone backdrop-blur-sm">{s.categoria}</span>
         <span className="pointer-events-none absolute inset-0 grid place-items-center bg-black/40 opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"><span className="rounded-full border border-white/50 bg-black/50 px-4 py-2 text-xs font-medium uppercase tracking-[0.12em] text-white">Ver galería</span></span>
       </div>
       <div className="flex flex-1 flex-col gap-2 p-5">
-        <p className="text-xs font-medium uppercase tracking-[0.12em] text-fog">{s.categoria}{s.lugar ? ` · ${s.lugar}` : ""}</p>
+        {s.lugar && <p className="text-xs font-medium uppercase tracking-[0.12em] text-fog">{s.lugar}</p>}
         <h3 className="line-clamp-2 font-serif text-xl font-semibold" title={s.titulo}>{s.titulo}</h3>
-        {s.descripcion && <p className="line-clamp-3 text-sm text-fog">{s.descripcion}</p>}
+        {s.descripcion && <p className="line-clamp-2 text-sm text-fog">{s.descripcion}</p>}
         <span className="mt-auto hidden items-center gap-1.5 pt-1 text-xs font-medium uppercase tracking-[0.12em] text-fog [@media(hover:none)]:inline-flex">Ver galería <Icon name="right" size={13} /></span>
       </div>
     </button>
-  );
-}
-
-// Agrupa las sesiones por sección (su categoría), en el orden en que aparecen.
-export function SectionedGrid({ items, onOpen }: { items: Session[]; onOpen: (id: string) => void }) {
-  const secciones: { nombre: string; items: Session[] }[] = [];
-  for (const s of items) {
-    const g = secciones.find((x) => x.nombre === s.categoria);
-    if (g) g.items.push(s); else secciones.push({ nombre: s.categoria, items: [s] });
-  }
-  return (
-    <div className="mt-6 space-y-10">
-      {secciones.map((g) => (
-        <section key={g.nombre} aria-label={g.nombre}>
-          <h4 className="border-b border-line pb-2 text-xs font-medium uppercase tracking-[0.12em] text-stone">{g.nombre}</h4>
-          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {g.items.map((s) => <SessionCard key={s.id} s={s} onOpen={onOpen} />)}
-          </div>
-        </section>
-      ))}
-    </div>
   );
 }
